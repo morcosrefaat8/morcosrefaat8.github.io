@@ -759,49 +759,6 @@
       animation: formGlowFlash 1.4s ease-in-out 2;
     }
 
-    /* =====================================================================
-       5. CINEMA CAMERA VIEWFINDER INTRO (1-SECOND STUDIO HUD)
-       ===================================================================== */
-    .camera-preloader {
-      position: fixed;
-      inset: 0;
-      z-index: 10000;
-      background:
-        radial-gradient(circle at 50% 48%, rgba(255, 82, 18, 0.22) 0%, rgba(18, 7, 5, 0.96) 48%, #040406 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 22px 28px;
-      transition:
-        opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .camera-preloader.preloader-exit {
-      opacity: 0;
-      transform: scale(1.045);
-      pointer-events: none !important;
-    }
-
-    .vf-frame-guide {
-      position: absolute;
-      inset: 18px;
-      pointer-events: none;
-    }
-
-    .vf-bracket {
-      position: absolute;
-      width: 28px;
-      height: 28px;
-      border-color: rgba(255, 255, 255, 0.55);
-    }
-    .vf-tl { top: 0; left: 0; border-top: 2px solid; border-left: 2px solid; }
-    .vf-tr { top: 0; right: 0; border-top: 2px solid; border-right: 2px solid; }
-    .vf-bl { bottom: 0; left: 0; border-bottom: 2px solid; border-left: 2px solid; }
-    .vf-br { bottom: 0; right: 0; border-bottom: 2px solid; border-right: 2px solid; }
-
     /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: #050507; }
@@ -810,81 +767,6 @@
   </style>
 </head>
 <body>
-
-  <!-- ========================================================================= -->
-  <!-- 0. 1-SECOND CINEMA CAMERA VIEWFINDER INTRO (AUTO-SKIPS ON REFRESH)        -->
-  <!-- ========================================================================= -->
-  <div id="cinema-camera-preloader" dir="ltr" class="camera-preloader" title="Click anywhere to skip">
-    <div class="vf-frame-guide">
-      <div class="vf-bracket vf-tl"></div>
-      <div class="vf-bracket vf-tr"></div>
-      <div class="vf-bracket vf-bl"></div>
-      <div class="vf-bracket vf-br"></div>
-    </div>
-
-    <!-- Top Camera Telemetry HUD -->
-    <div class="relative z-10 flex items-center justify-between text-[11px] sm:text-xs font-mono tracking-wider text-white/90 px-3 pt-1">
-      <div class="flex items-center gap-3">
-        <span class="inline-flex items-center gap-1.5 bg-red-600/20 border border-red-500/50 text-red-400 font-extrabold px-2.5 py-0.5 rounded-full">
-          <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
-          <span>REC</span>
-        </span>
-        <span class="text-white font-bold">4K UHD • 60FPS</span>
-      </div>
-      <div class="hidden sm:flex items-center gap-4 text-white/70">
-        <span>ISO 800</span>
-        <span>180° SHUTTER</span>
-        <span class="text-editoryaOrange font-bold">AI LUT ON</span>
-      </div>
-      <div class="flex items-center gap-1.5 text-emerald-400 font-bold">
-        <i class="fa-solid fa-battery-full"></i>
-        <span>100%</span>
-      </div>
-    </div>
-
-    <!-- Center Focus Crosshair & Studio Slate -->
-    <div class="relative z-10 my-auto text-center max-w-md mx-auto px-4 space-y-4">
-      <div class="w-8 h-8 mx-auto relative opacity-50">
-        <span class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-[1px] bg-editoryaOrange"></span>
-        <span class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[1px] bg-editoryaOrange"></span>
-      </div>
-
-      <div class="text-[11px] font-mono uppercase tracking-[0.28em] text-editoryaOrange font-bold">
-        Cinema Render Engine Ready
-      </div>
-
-      <div class="text-2xl sm:text-4xl font-black tracking-[0.14em] text-white drop-shadow-[0_10px_28px_rgba(255,59,10,0.45)]">
-        MARCOS REFAAT
-      </div>
-
-      <div id="camera-intro-tc" class="text-sm sm:text-base font-mono text-amber-300 tracking-widest">
-        00:00:00:00
-      </div>
-
-      <div class="w-56 sm:w-64 h-1 bg-white/10 rounded-full overflow-hidden mx-auto">
-        <div id="camera-intro-bar" class="h-full w-0 bg-gradient-to-r from-editoryaRed via-editoryaOrange to-amber-200 shadow-[0_0_12px_#ff3b0a]"></div>
-      </div>
-    </div>
-
-    <!-- Bottom Camera Audio Meter & Hint -->
-    <div class="relative z-10 flex items-center justify-between text-[10px] sm:text-[11px] font-mono text-white/55 px-3 pb-1">
-      <div class="flex items-center gap-2">
-        <span>CH1/2 -6dB</span>
-        <div class="flex items-end gap-0.5 h-3">
-          <span class="eq-bar"></span>
-          <span class="eq-bar"></span>
-          <span class="eq-bar"></span>
-        </div>
-      </div>
-      <span class="uppercase tracking-widest">Studio Master • v3.0</span>
-    </div>
-  </div>
-  <script>
-    if (sessionStorage.getItem("marcos_intro_seen_v3") === "1") {
-      const p = document.getElementById("cinema-camera-preloader");
-      if (p) p.style.display = "none";
-    }
-  </script>
 
   <!-- Premiere-Style Top Timeline Scroll Playhead -->
   <div id="timeline-playhead-wrap">
@@ -1921,10 +1803,6 @@
           </div>
 
           <div class="flex items-center gap-2">
-            <button id="adm-replay-intro-btn" type="button" class="bg-white/10 hover:bg-editoryaOrange text-white text-xs font-bold px-3.5 py-2 rounded-full transition flex items-center gap-1.5 cursor-pointer">
-              <i class="fa-solid fa-video"></i>
-              <span>معاينة شاشة الكاميرا</span>
-            </button>
             <button id="close-admin-modal-btn" type="button" class="w-9 h-9 rounded-full bg-white/10 hover:bg-editoryaRed text-white flex items-center justify-center transition cursor-pointer">
               <i class="fa-solid fa-xmark"></i>
             </button>
@@ -2094,8 +1972,8 @@
       ],
 
       stats: {
-        projects: 30,
-        clients: 15,
+        projects: 32,
+        clients: 16,
         satisfaction: 100,
         baseVisitors: 342
       },
@@ -2104,10 +1982,10 @@
       services: [
         {
           icon: "fa-bullhorn",
-          title: { en: "Commercials & Ads", ar: "إعلانات تجارية وطبية" },
+          title: { en: "Commercials & Ads", ar: "إعلانات تجارية وفاشون" },
           desc: {
-            en: "Clean promotional edits and AI-enhanced visuals for brands, clinics, and local businesses.",
-            ar: "مونتاج إعلاني احترافي مع مشاهد ذكاء اصطناعي مبهرة للبراندات، العيادات، والشركات."
+            en: "Clean promotional edits and AI-enhanced visuals for fashion brands, clinics, and local businesses.",
+            ar: "مونتاج إعلاني احترافي مع مشاهد ذكاء اصطناعي مبهرة لبراندات الفاشون والملابس، العيادات، والشركات."
           }
         },
         {
@@ -2327,8 +2205,9 @@
         }
       ],
 
-      // الـ 9 أقسام الاحترافية (الفلتر يعرض الأقسام اللي فيها فيديوهات بس تلقائياً، وكلهم متاحين في فورم الواتساب ولوحة التحكم!)
+      // الـ 10 أقسام الاحترافية (الفلتر يعرض الأقسام اللي فيها فيديوهات بس تلقائياً، وكلهم متاحين في فورم الواتساب ولوحة التحكم!)
       categories: [
+        { id: "Fashion & Style",       icon: "fa-shirt",               en: "Fashion & Style",       ar: "فاشون وملابس" },
         { id: "AI & Hymns",            icon: "fa-wand-magic-sparkles", en: "AI & Hymns",            ar: "ترانيم & AI" },
         { id: "Commercials & Ads",     icon: "fa-bullhorn",            en: "Commercials & Ads",     ar: "إعلانات وبراندات" },
         { id: "Medical & Clinics",     icon: "fa-stethoscope",         en: "Medical & Clinics",     ar: "عيادات وطبي" },
@@ -2340,9 +2219,29 @@
         { id: "Fast Cuts & Reels",     icon: "fa-bolt",                en: "Fast Cuts & Reels",     ar: "مونتاج سريع & ريلز" }
       ],
 
-      // قائمة المشاريع الحقيقية الكاملة (29 مشروع غير مدرج شغالين 100% من قناة ماركوس، مرتبين بعناية)
+      // قائمة المشاريع الحقيقية الكاملة (31 مشروع غير مدرج من قناة ماركوس، مرتبين بعناية)
       videos: [
         // --- TOP 9 DIVERSE SHOWCASE (Appears First in "All") ---
+        {
+          title: { en: "Men's Denim Jacket — Streetwear Fashion Reel", ar: "ريلز فاشون رجالي — ستريت وير وجاكيت جينز" },
+          category: "Fashion & Style",
+          categories: ["Fashion & Style", "Commercials & Ads", "Fast Cuts & Reels"],
+          size: "vertical",
+          resultBadge: "🧥 Fashion Reel",
+          youtubeUrl: "https://youtube.com/shorts/Da-lVZuavaA",
+          coverImage: "",
+          tags: ["Fashion & Style", "9:16 Reel", "Streetwear"]
+        },
+        {
+          title: { en: "Urban Hoodie Collection — Studio Fashion Reel", ar: "ريلز فاشون ستوديو — كولكشن هودي وملابس" },
+          category: "Fashion & Style",
+          categories: ["Fashion & Style", "Commercials & Ads", "Fast Cuts & Reels"],
+          size: "vertical",
+          resultBadge: "✨ Fashion Studio",
+          youtubeUrl: "https://youtube.com/shorts/MXEFGrakPB8",
+          coverImage: "",
+          tags: ["Fashion & Style", "9:16 Reel", "Studio Edit"]
+        },
         {
           title: { en: "Red Bull — Creative Animated Commercial", ar: "إعلان Red Bull الإبداعي المتحرك" },
           category: "Commercials & Ads",
@@ -2645,8 +2544,8 @@
     }));
 
     try {
-      ["marcos_studio_custom_data_v1","marcos_studio_custom_data_v2","marcos_studio_custom_data_v3","marcos_studio_custom_data_v4"].forEach(k => localStorage.removeItem(k));
-      const savedStudioJson = localStorage.getItem("marcos_studio_custom_data_v5");
+      ["marcos_studio_custom_data_v1","marcos_studio_custom_data_v2","marcos_studio_custom_data_v3","marcos_studio_custom_data_v4","marcos_studio_custom_data_v5"].forEach(k => localStorage.removeItem(k));
+      const savedStudioJson = localStorage.getItem("marcos_studio_custom_data_v6");
       if (savedStudioJson) {
         const parsedStudio = JSON.parse(savedStudioJson);
         if (
@@ -4722,64 +4621,7 @@
     }
 
     // =========================================================================
-    // 15. 1-SECOND CINEMA CAMERA VIEWFINDER INTRO ENGINE
-    // =========================================================================
-    let introTimerRef = null;
-    function runCinemaIntroAnimation(forceReplay = false) {
-      const preloader = document.getElementById("cinema-camera-preloader");
-      const tcEl = document.getElementById("camera-intro-tc");
-      const barEl = document.getElementById("camera-intro-bar");
-      if (!preloader) return;
-
-      if (!forceReplay && sessionStorage.getItem("marcos_intro_seen_v3") === "1") {
-        preloader.style.display = "none";
-        return;
-      }
-
-      sessionStorage.setItem("marcos_intro_seen_v3", "1");
-      preloader.classList.remove("preloader-exit");
-      preloader.style.display = "flex";
-
-      const durationMs = 1050;
-      const startTs = performance.now();
-      let dismissed = false;
-
-      const finishIntro = () => {
-        if (dismissed) return;
-        dismissed = true;
-        preloader.classList.add("preloader-exit");
-        if (introTimerRef) clearTimeout(introTimerRef);
-        introTimerRef = setTimeout(() => {
-          preloader.style.display = "none";
-        }, 400);
-      };
-
-      preloader.onclick = () => {
-        studioSFX.whoosh();
-        finishIntro();
-      };
-
-      const stepIntro = (now) => {
-        if (dismissed) return;
-        const p = Math.min(1, Math.max(0, (now - startTs) / durationMs));
-        const eased = 1 - Math.pow(1 - p, 2.4);
-        if (barEl) barEl.style.width = `${(eased * 100).toFixed(1)}%`;
-        if (tcEl) {
-          const frame = Math.min(60, Math.floor(eased * 60));
-          tcEl.textContent = frame >= 60 ? "00:00:01:00" : `00:00:00:${String(frame).padStart(2, "0")}`;
-        }
-        if (p < 1) {
-          requestAnimationFrame(stepIntro);
-        } else {
-          finishIntro();
-        }
-      };
-
-      requestAnimationFrame(stepIntro);
-    }
-
-    // =========================================================================
-    // 16. PWA MOBILE & DESKTOP INSTALLABLE APP ENGINE
+    // 15. PWA MOBILE & DESKTOP INSTALLABLE APP ENGINE
     // =========================================================================
     let deferredInstallPrompt = null;
 
@@ -4879,7 +4721,7 @@
 
       const persistStudioChanges = () => {
         try {
-          localStorage.setItem("marcos_studio_custom_data_v5", JSON.stringify({
+          localStorage.setItem("marcos_studio_custom_data_v6", JSON.stringify({
             showreelUrl: MY_DATA.showreelUrl,
             videos: MY_DATA.videos
           }));
@@ -4983,13 +4825,6 @@
       document.getElementById("close-admin-modal-btn")?.addEventListener("click", closeAdminModal);
       modal.addEventListener("click", (e) => {
         if (e.target.id === "studio-admin-modal") closeAdminModal();
-      });
-
-      // Replay 1s Cinema Camera Intro Button inside Studio Panel
-      document.getElementById("adm-replay-intro-btn")?.addEventListener("click", () => {
-        closeAdminModal();
-        studioSFX.whoosh();
-        runCinemaIntroAnimation(true);
       });
 
       // Live Cover Thumbnail + Auto Size & Auto Title on pasting YouTube / Shorts URL
@@ -5096,7 +4931,7 @@
 
       // Reset to Original File Defaults
       document.getElementById("adm-reset-btn")?.addEventListener("click", () => {
-        ["marcos_studio_custom_data_v1","marcos_studio_custom_data_v2","marcos_studio_custom_data_v3","marcos_studio_custom_data_v4","marcos_studio_custom_data_v5"].forEach(k => localStorage.removeItem(k));
+        ["marcos_studio_custom_data_v1","marcos_studio_custom_data_v2","marcos_studio_custom_data_v3","marcos_studio_custom_data_v4","marcos_studio_custom_data_v5","marcos_studio_custom_data_v6"].forEach(k => localStorage.removeItem(k));
         MY_DATA.showreelUrl = DEFAULT_STUDIO_SNAPSHOT.showreelUrl;
         MY_DATA.videos = JSON.parse(JSON.stringify(DEFAULT_STUDIO_SNAPSHOT.videos));
         activePortfolioCategory = "All";
@@ -5137,7 +4972,6 @@
     // 18. BOOTSTRAP FULL 3D STUDIO PLATFORM
     // =========================================================================
     window.addEventListener("DOMContentLoaded", () => {
-      runCinemaIntroAnimation(false);
       setupScrollRevealAnimations();
       initializePortfolioContent();
       setupProjectConfigurator();
